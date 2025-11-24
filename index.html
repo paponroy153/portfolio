@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Papon Roy - Student Portfolio</title>
+
+    <!-- GOOGLE FONTS: Poppins for headings, Inter for body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- COMBINED CSS STYLES -->
+    <style>
+        /* FONTS */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: #f2f2f2;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, nav .logo {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 30px;
+            color: #111;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #111;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        nav .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00e1ff; /* Accent color */
+        }
+
+        /* MOBILE MENU */
+        .menu-toggle {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                font-size: 30px;
+                color: white;
+                cursor: pointer;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #111;
+                position: absolute;
+                right: 0;
+                top: 60px; /* Adjust based on nav height */
+                padding: 20px;
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+                border-top: 1px solid #333;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        /* HERO SECTION */
+        #hero {
+            background: #000;
+            color: #fff;
+            padding: 120px 20px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(30px, 6vw, 52px);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: clamp(16px, 2.5vw, 20px);
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+        }
+
+        .hero-image img {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #00e1ff; /* Accent color border */
+            box-shadow: 0 0 30px #00e1ff70;
+        }
+
+        @media (max-width: 768px) {
+            #hero {
+                padding-top: 80px;
+                padding-bottom: 80px;
+            }
+            .hero-content {
+                flex-direction: column-reverse; /* Image on top on mobile */
+                text-align: center;
+            }
+            .hero-image {
+                margin-bottom: 30px;
+            }
+            .hero-image img {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        #hero span {
+            color: #00e1ff; /* Accent color */
+        }
+
+        /* BUTTON */
+        .btn {
+            background: #00e1ff;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 225, 255, 0.4);
+        }
+
+        .btn:hover {
+            background: #009cb3;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 225, 255, 0.6);
+        }
+
+        /* SECTIONS */
+        #about, #skills, #extras, #contact, #education {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* EDUCATION CARDS */
+        .edu-card {
+            background: white;
+            padding: 25px;
+            border-left: 6px solid #00e1ff;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .edu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .edu-card h3 {
+            margin-top: 0;
+            color: #111;
+        }
+        
+        /* SKILLS */
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill {
+            margin-bottom: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill p {
+            margin-bottom: 8px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-bar {
+            background: #ddd;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 8px;
+            background: #00e1ff;
+            border-radius: 4px;
+            animation: grow 1.5s ease-out forwards;
+        }
+
+        @keyframes grow {
+            from { width: 0; }
+        }
+
+        /* CONTACT FORM */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 30px auto 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        input, textarea {
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            padding: 16px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #00e1ff;
+            box-shadow: 0 0 5px rgba(0, 225, 255, 0.5);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        /* EXTRAS/LIST */
+        #extras ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #extras li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 17px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: #111;
+            color: #aaa;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">Papon Roy</div>
+
+        <div class="menu-toggle" id="mobile-menu">☰</div>
+
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Interests</a></li>
+            <li><a href="#extras">Activities</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Hello, I'm <span>Papon Roy</span></h1>
+                <p>Student at NITJ | Aspiring AI & Quantum Computing Enthusiast</p>
+                <a href="#about" class="btn">Learn More About Me</a>
+            </div>
+
+            <!-- PROFILE PICTURE -->
+            <div class="hero-image">
+                <img 
+                    src="https://placehold.co/260x260/000000/FFFFFF?text=P+R" 
+                    alt="Papon Roy" 
+                    onerror="this.onerror=null;this.src='https://placehold.co/260x260/000000/FFFFFF?text=Photo';"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I am a passionate student currently studying at NITJ with a strong interest in 
+            Artificial Intelligence and Quantum Computing. I'm fascinated by how these 
+            emerging technologies can solve complex problems and transform our future. 
+            Currently in my first semester, I'm excited to explore these fields further 
+            through my academic journey.
+        </p>
+    </section>
+
+    <!-- EDUCATION & EXPERIENCE SECTION -->
+    <section id="education">
+        <h2>Education</h2>
+
+        <div class="edu-card">
+            <h3>🎓 Bachelor's Degree</h3>
+            <p>Dr. B.R. Ambedkar National Institute of Technology, Jalandhar (NITJ)</p>
+            <p><strong>Currently in First Semester (2024 - Present)</strong></p>
+        </div>
+
+        <div class="edu-card">
+            <h3>📚 12th Grade</h3>
+            <p>Perfect 10/10 CGPA</p>
+            <p>Completed with outstanding academic performance</p>
+        </div>
+
+        <div class="edu-card">
+            <h3>📝 10th Grade</h3>
+            <p>Perfect 10/10 CGPA</p>
+            <p>Completed with excellent academic record</p>
+        </div>
+    </section>
+
+    <!-- SKILLS/INTERESTS SECTION -->
+    <section id="skills">
+        <h2>My Interests</h2>
+        <div class="skill-list">
+            
+            <div class="skill">
+                <p>Artificial Intelligence — <span class="percentage">60%</span></p>
+                <div class="skill-bar">
+                    <div class="skill-level" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Quantum Computing — <span class="percentage">40%</span></p>
+                <div class="skill-bar">
+                    <div class="skill-level" style="width: 40%;"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Academic Studies — <span class="percentage">90%</span></p>
+                <div class="skill-bar">
+                    <div class="skill-level" style="width: 90%;"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Gardening — <span class="percentage">70%</span></p>
+                <div class="skill-bar">
+                    <div class="skill-level" style="width: 70%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXTRA INFO -->
+    <section id="extras">
+        <h2>Activities & Hobbies</h2>
+        <ul>
+            <li>✔ Maintain a personal garden with various vegetables</li>
+            <li>✔ Academic excellence with perfect 10 CGPA in both 10th and 12th</li>
+            <li>✔ Strong interest in emerging technologies like AI and Quantum Computing</li>
+            <li>✔ Currently exploring college life and academic opportunities at NITJ</li>
+        </ul>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+            <p id="formMessage" style="text-align: center; margin-top: 10px;"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2024 Papon Roy. All Rights Reserved.</p>
+    </footer>
+
+    <!-- COMBINED JAVASCRIPT -->
+    <script>
+        // 1. Mobile Menu Toggle
+        document.getElementById("mobile-menu").addEventListener("click", () => {
+            document.querySelector(".nav-links").classList.toggle("active");
+        });
+
+        // 2. Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function (e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                if (document.querySelector(".nav-links").classList.contains("active")) {
+                     document.querySelector(".nav-links").classList.remove("active");
+                }
+
+                document.querySelector(this.getAttribute("href")).scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+        
+        // 3. Contact Form Submission (Prevent default submission and show message)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageElement = document.getElementById('formMessage');
+            messageElement.style.color = '#00e1ff';
+            messageElement.textContent = 'Thank you for your message! I will get back to you soon.';
+            
+            // Clear the message after 5 seconds
+            setTimeout(() => {
+                messageElement.textContent = '';
+            }, 5000);
+        });
+
+        // 4. Update percentage display for skills
+        document.querySelectorAll('.skill-level').forEach(level => {
+            const width = level.style.width;
+            // Find the parent skill element and update the percentage text
+            const percentageSpan = level.closest('.skill').querySelector('.percentage');
+            if (percentageSpan) {
+                percentageSpan.textContent = width;
+            }
+        });
+    </script>
+</body>
+</html>
